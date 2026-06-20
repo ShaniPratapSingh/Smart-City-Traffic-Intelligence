@@ -1,0 +1,4 @@
+.DS_Store
+
+# Large generated datasets and exports
+/data/*.csv
