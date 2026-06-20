@@ -6,7 +6,7 @@ import { api } from '@/lib/api'
 import type { Violation, Hotspot, Filters } from '@/lib/api'
 import { PageHeader, Badge, Skeleton } from '@/components/ui'
 import MapMyIndiaMap, { type MapLayerMode } from '@/components/MapMyIndiaMap'
-import { impactColor } from '@/lib/utils'
+import { heatmapColorFromIntensity, normalizeScore } from '@/lib/utils'
 
 export default function MapPage() {
   const { role, username } = useApp()
@@ -77,44 +77,77 @@ export default function MapPage() {
       fillColor: string
       fillOpacity: number
       weight: number
+      intensity?: number
+      kind?: 'cluster' | 'hotspot' | 'violation'
+      minZoom?: number
+      maxZoom?: number
       onClick?: () => void
     }>
 
+    const hotspotScores = hotspots.map((hotspot) => hotspot.priority_score)
+    const hotspotMin = hotspotScores.length ? Math.min(...hotspotScores) : 0
+    const hotspotMax = hotspotScores.length ? Math.max(...hotspotScores) : 1
+
+    const clusterScores = hotspots.map((hotspot) => hotspot.congestion_impact)
+    const clusterMin = clusterScores.length ? Math.min(...clusterScores) : 0
+    const clusterMax = clusterScores.length ? Math.max(...clusterScores) : 1
+
+    const violationPoints = violations.slice(0, 700)
+
     if (showViolations) {
-      violations.forEach((violation) => {
+      violationPoints.forEach((violation) => {
         circles.push({
           id: `violation-${violation.id}`,
           center: [violation.latitude, violation.longitude],
-          radius: showHeatmap ? 4 : 3,
-          color: '#38bdf8',
-          fillColor: '#38bdf8',
-          fillOpacity: showHeatmap ? 0.18 : 0.25,
+          radius: 4,
+          color: '#60a5fa',
+          fillColor: '#60a5fa',
+          fillOpacity: showHeatmap ? 0.32 : 0.42,
           weight: 0,
+          intensity: 0.18,
+          kind: 'violation',
+          minZoom: 15,
+          maxZoom: 20,
         })
       })
     }
 
     if (showHotspots) {
       hotspots.forEach((hotspot) => {
-        const category = hotspot.impact_category || 'Low'
-        const color = impactColor(category)
-        const severityConfig =
-          category === 'Critical'
-            ? { radiusMultiplier: 1.35, fillOpacity: 0.34, weight: 2 }
-            : category === 'High'
-              ? { radiusMultiplier: 1.15, fillOpacity: 0.26, weight: 1 }
-              : category === 'Medium'
-                ? { radiusMultiplier: 0.95, fillOpacity: 0.22, weight: 1 }
-                : { radiusMultiplier: 0.8, fillOpacity: 0.18, weight: 1 }
-        const radius = Math.min(18, Math.max(6, 6 + hotspot.total_violations / 90 + hotspot.risk_score * 0.4 + hotspot.priority_score * 0.5))
+        const score = hotspot.priority_score * 0.45 + hotspot.risk_score * 0.35 + hotspot.density_score * 0.2
+        const normalized = normalizeScore(score, hotspotMin, hotspotMax)
+        const color = heatmapColorFromIntensity(normalized)
         circles.push({
           id: `hotspot-${hotspot.rank}`,
           center: [hotspot.latitude, hotspot.longitude],
-          radius: Math.round(radius * severityConfig.radiusMultiplier),
+          radius: Math.round(10 + normalized * 14 + Math.min(8, hotspot.total_violations / 120)),
           color,
           fillColor: color,
-          fillOpacity: severityConfig.fillOpacity,
-          weight: severityConfig.weight,
+          fillOpacity: 0.28 + normalized * 0.28,
+          weight: normalized > 0.75 ? 2 : 1,
+          intensity: normalized,
+          kind: 'hotspot',
+          minZoom: 12,
+          maxZoom: 14,
+          onClick: () => setSelected(hotspot),
+        })
+      })
+
+      hotspots.forEach((hotspot) => {
+        const normalized = normalizeScore(hotspot.congestion_impact, clusterMin, clusterMax)
+        const color = heatmapColorFromIntensity(normalized)
+        circles.push({
+          id: `cluster-${hotspot.rank}`,
+          center: [hotspot.latitude, hotspot.longitude],
+          radius: Math.round(16 + normalized * 10 + Math.min(8, hotspot.total_violations / 100)),
+          color,
+          fillColor: color,
+          fillOpacity: 0.22 + normalized * 0.18,
+          weight: 1,
+          intensity: normalized,
+          kind: 'cluster',
+          minZoom: 8,
+          maxZoom: 11,
           onClick: () => setSelected(hotspot),
         })
       })

@@ -26,9 +26,10 @@ import {
   YAxis,
 } from 'recharts'
 import { api } from '@/lib/api'
-import type { ForecastData, Hotspot, TrainingCenterData } from '@/lib/api'
+import type { ForecastData, Hotspot, TrainingCenterData, Violation } from '@/lib/api'
 import { PageHeader, Skeleton } from '@/components/ui'
 import MapMyIndiaMap, { type MapLayerMode } from '@/components/MapMyIndiaMap'
+import { heatmapColorFromIntensity, normalizeScore } from '@/lib/utils'
 
 const formatMetricValue = (value: number | null | undefined, digits = 3) => {
   if (value === null || value === undefined || Number.isNaN(value)) return '—'
@@ -87,6 +88,7 @@ export default function TrainingCenterPage() {
   const [data, setData] = useState<TrainingCenterData | null>(null)
   const [forecast, setForecast] = useState<ForecastData | null>(null)
   const [hotspots, setHotspots] = useState<Hotspot[]>([])
+  const [violations, setViolations] = useState<Violation[]>([])
   const [loading, setLoading] = useState(true)
   const [training, setTraining] = useState(false)
   const [trainingError, setTrainingError] = useState<string | null>(null)
@@ -102,9 +104,11 @@ export default function TrainingCenterPage() {
         api.getForecast(),
         api.getHotspots(),
       ])
+      const violationData = await api.getViolations({ limit: 1200 })
       setData(trainingData)
       setForecast(forecastData)
       setHotspots(hotspotData)
+      setViolations(violationData)
       if (hotspotData.length) {
         setSelectedHotspot(hotspotData[0])
       }
@@ -232,17 +236,84 @@ export default function TrainingCenterPage() {
     return [12.9716, 77.5946] as [number, number]
   }, [selectedHotspot, hotspots])
 
-  const hotspotCircles = useMemo(() => {
-    return hotspots.map((hotspot) => ({
-      id: `training-hotspot-${hotspot.rank}`,
-      center: [hotspot.latitude, hotspot.longitude] as [number, number],
-      radius: Math.max(10, hotspot.total_violations / 4),
-      color: getRiskColor(hotspot.impact_category),
-      fillColor: getRiskColor(hotspot.impact_category),
-      fillOpacity: 0.45,
-      weight: 2,
-    }))
+  const clusterCircles = useMemo(() => {
+    if (!hotspots.length) return []
+
+    const scores = hotspots.map((hotspot) => hotspot.congestion_impact)
+    const minScore = Math.min(...scores)
+    const maxScore = Math.max(...scores)
+
+    return hotspots.map((hotspot) => {
+      const normalized = normalizeScore(hotspot.congestion_impact, minScore, maxScore)
+      const color = heatmapColorFromIntensity(normalized)
+      return {
+        id: `training-cluster-${hotspot.rank}`,
+        center: [hotspot.latitude, hotspot.longitude] as [number, number],
+        radius: Math.round(16 + normalized * 10 + Math.min(10, hotspot.total_violations / 90)),
+        color,
+        fillColor: color,
+        fillOpacity: 0.22 + normalized * 0.2,
+        weight: normalized > 0.8 ? 2 : 1,
+        intensity: normalized,
+        kind: 'cluster' as const,
+        minZoom: 8,
+        maxZoom: 11,
+        onClick: () => setSelectedHotspot(hotspot),
+      }
+    })
   }, [hotspots])
+
+  const hotspotCircles = useMemo(() => {
+    if (!hotspots.length) return []
+
+    const densityScores = hotspots.map((hotspot) => hotspot.density_score)
+    const riskScores = hotspots.map((hotspot) => hotspot.risk_score)
+    const priorityScores = hotspots.map((hotspot) => hotspot.priority_score)
+    const minScore = Math.min(...densityScores, ...riskScores, ...priorityScores)
+    const maxScore = Math.max(...densityScores, ...riskScores, ...priorityScores)
+
+    return hotspots.map((hotspot) => {
+      const score = hotspot.priority_score * 0.45 + hotspot.risk_score * 0.35 + hotspot.density_score * 0.2
+      const normalized = normalizeScore(score, minScore, maxScore)
+      const color = heatmapColorFromIntensity(normalized)
+      return {
+        id: `training-hotspot-${hotspot.rank}`,
+        center: [hotspot.latitude, hotspot.longitude] as [number, number],
+        radius: Math.round(10 + normalized * 14 + Math.min(8, hotspot.total_violations / 120)),
+        color,
+        fillColor: color,
+        fillOpacity: 0.28 + normalized * 0.28,
+        weight: normalized > 0.75 ? 2 : 1,
+        intensity: normalized,
+        kind: 'hotspot' as const,
+        minZoom: 12,
+        maxZoom: 14,
+        onClick: () => setSelectedHotspot(hotspot),
+      }
+    })
+  }, [hotspots])
+
+  const streetViolationCircles = useMemo(() => {
+    if (!violations.length) return []
+
+    return violations.slice(0, 600).map((violation, index) => ({
+      id: `training-violation-${violation.id || index}`,
+      center: [violation.latitude, violation.longitude] as [number, number],
+      radius: 4,
+      color: '#60a5fa',
+      fillColor: '#60a5fa',
+      fillOpacity: 0.42,
+      weight: 0,
+      intensity: 0.18,
+      kind: 'violation' as const,
+      minZoom: 15,
+      maxZoom: 20,
+    }))
+  }, [violations])
+
+  const mapCircles = useMemo(() => {
+    return [...clusterCircles, ...hotspotCircles, ...streetViolationCircles]
+  }, [clusterCircles, hotspotCircles, streetViolationCircles])
 
   const handleRunTraining = async () => {
     setTraining(true)
@@ -460,8 +531,8 @@ export default function TrainingCenterPage() {
             <div className="h-104 overflow-hidden rounded-xl border border-border">
               <MapMyIndiaMap
                 center={mapCenter}
-                zoom={12}
-                circles={hotspotCircles}
+                zoom={11}
+                circles={mapCircles}
                 layerMode={mapLayerMode}
                 onLayerModeChange={setMapLayerMode}
                 className="h-full w-full"

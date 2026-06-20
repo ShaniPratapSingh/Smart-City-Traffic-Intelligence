@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CircleMarker, MapContainer, TileLayer } from 'react-leaflet'
+import { CircleMarker, MapContainer, TileLayer, useMapEvents } from 'react-leaflet'
 import { mappls } from 'mappls-web-maps'
+import { clamp, heatmapOpacityFromIntensity, normalizeScore } from '@/lib/utils'
 
 export type MapLayerMode = 'vector' | 'satellite' | 'hybrid'
+export type MapCircleKind = 'cluster' | 'hotspot' | 'violation'
 
 export type MapCircle = {
   id: string
@@ -12,6 +14,10 @@ export type MapCircle = {
   fillColor: string
   fillOpacity: number
   weight: number
+  intensity?: number
+  kind?: MapCircleKind
+  minZoom?: number
+  maxZoom?: number
   onClick?: () => void
 }
 
@@ -40,8 +46,13 @@ export default function MapMyIndiaMap({
   const [mapReady, setMapReady] = useState(false)
   const [provider, setProvider] = useState<'mapmyindia' | 'osm'>('osm')
   const [isInitializing, setIsInitializing] = useState(false)
+  const [zoomLevel, setZoomLevel] = useState(zoom)
 
   const token = import.meta.env.VITE_MAPMYINDIA_API_KEY || ''
+
+  useEffect(() => {
+    setZoomLevel(zoom)
+  }, [zoom])
 
   useEffect(() => {
     if (!token) {
@@ -194,26 +205,32 @@ export default function MapMyIndiaMap({
     <div className={`relative ${className}`}>
       {provider === 'osm' ? (
         <MapContainer center={center} zoom={zoom} className="h-full w-full" scrollWheelZoom>
+          <MapZoomBridge onZoomChange={setZoomLevel} />
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {circles.map((circle) => (
+          {circles
+            .filter((circle) => isCircleVisible(circle, zoomLevel))
+            .map((circle) => {
+              const rendered = styleCircleForZoom(circle, zoomLevel)
+              return (
             <CircleMarker
               key={circle.id}
-              center={circle.center}
-              radius={Math.max(circle.radius * 1.4, 3)}
+              center={rendered.center}
+              radius={rendered.radius}
               pathOptions={{
-                color: circle.color,
-                fillColor: circle.fillColor,
-                fillOpacity: circle.fillOpacity,
-                weight: circle.weight,
+                color: rendered.color,
+                fillColor: rendered.fillColor,
+                fillOpacity: rendered.fillOpacity,
+                weight: rendered.weight,
               }}
               eventHandlers={{
                 click: () => circle.onClick?.(),
               }}
             />
-          ))}
+              )
+            })}
         </MapContainer>
       ) : (
         <div id={mapContainerId} className="h-full w-full" />
@@ -243,4 +260,57 @@ export default function MapMyIndiaMap({
       )}
     </div>
   )
+}
+
+function MapZoomBridge({ onZoomChange }: { onZoomChange: (zoom: number) => void }) {
+  useMapEvents({
+    zoomend(event) {
+      onZoomChange(event.target.getZoom())
+    },
+  })
+
+  return null
+}
+
+function getZoomBucket(zoom: number) {
+  if (zoom <= 11) return 'city'
+  if (zoom <= 14) return 'district'
+  return 'street'
+}
+
+function isCircleVisible(circle: MapCircle, zoom: number) {
+  if (circle.minZoom !== undefined && zoom < circle.minZoom) return false
+  if (circle.maxZoom !== undefined && zoom > circle.maxZoom) return false
+  if (circle.minZoom !== undefined || circle.maxZoom !== undefined) return true
+
+  const bucket = getZoomBucket(zoom)
+  if (circle.kind === 'cluster') return bucket === 'city'
+  if (circle.kind === 'violation') return bucket === 'street'
+  if (circle.kind === 'hotspot') return bucket !== 'city'
+  return bucket !== 'city'
+}
+
+function styleCircleForZoom(circle: MapCircle, zoom: number) {
+  const intensity = clamp(circle.intensity ?? normalizeScore(circle.radius, 0, 100), 0, 1)
+  const zoomFactor = getZoomRadiusFactor(zoom)
+  const kind = circle.kind ?? 'hotspot'
+  const kindScale = kind === 'cluster' ? 1.25 : kind === 'hotspot' ? 1 : 0.72
+  const radius = clamp(circle.radius * zoomFactor * kindScale, kind === 'violation' ? 4 : 8, kind === 'cluster' ? 28 : 24)
+
+  return {
+    center: circle.center,
+    radius,
+    color: circle.color,
+    fillColor: circle.fillColor,
+    fillOpacity: clamp(heatmapOpacityFromIntensity(intensity, kind === 'cluster' ? 0.4 : 0.24, kind === 'cluster' ? 0.66 : 0.58), 0.18, 0.7),
+    weight: kind === 'violation' ? Math.max(0, circle.weight - 1) : circle.weight,
+  }
+}
+
+function getZoomRadiusFactor(zoom: number) {
+  if (zoom <= 11) return 1.45
+  if (zoom <= 12) return 1.15
+  if (zoom <= 14) return 0.95
+  if (zoom <= 16) return 0.72
+  return 0.55
 }

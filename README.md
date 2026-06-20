@@ -1,20 +1,21 @@
-# ParkWise AI
+# Smart City Traffic Intelligence
 
 <div align="center">
 
-![ParkWise AI Banner](docs/screenshots/dashboard.png)
+![Smart City Traffic Intelligence Banner](docs/screenshots/dashboard.jpg)
 
-**AI-Powered Smart City Traffic Intelligence Platform**
+**AI-Powered Traffic Congestion Intelligence Platform**
 
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)](https://postgresql.org)
-[![AI](https://img.shields.io/badge/AI-Traffic%20Intelligence-8A2BE2)](https://github.com)
-[![Machine Learning](https://img.shields.io/badge/ML-Forecasting%20%26%20Clustering-FF6B6B)](https://scikit-learn.org)
-[![GIS](https://img.shields.io/badge/GIS-Map%20Intelligence-2E86DE)](https://www.mapmyindia.com)
-[![Open Source](https://img.shields.io/badge/Open%20Source-Available-2ECC71)](https://opensource.org)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-UI%20System-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Leaflet](https://img.shields.io/badge/Maps-Leaflet%20%2B%20OpenStreetMap-199900?logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
+[![License](https://img.shields.io/badge/License-Unspecified-lightgrey)](#license)
 
 </div>
 
@@ -22,580 +23,594 @@
 
 ## Overview
 
-ParkWise AI is a production-oriented smart-city analytics platform designed to convert raw traffic and parking violation records into actionable urban mobility intelligence. The platform combines modern web application design, geospatial visualization, machine learning, forecasting, and conversational analytics to support city operations teams, analysts, and enforcement officers.
+Smart City Traffic Intelligence is an end-to-end urban traffic intelligence platform that transforms parking violation data into actionable congestion insights. The system combines machine learning, geospatial analytics, live camera intelligence, OCR-based evidence capture, and role-based workflows to help traffic authorities understand where congestion is forming, why it is happening, and where enforcement should be deployed next.
 
-The system is built to answer critical operational questions such as:
+This project is built for hackathons, research portfolios, recruiters, and production-minded GitHub showcases. It is designed to feel like a real smart-city command platform rather than a demo dashboard.
 
-- Where are the highest-risk traffic zones?
-- Which streets or junctions need immediate enforcement attention?
-- What are the likely traffic patterns over the next few days?
-- Which areas are becoming congestion hotspots over time?
-- How do enforcement resources align with actual risk signals?
+### What it does
 
-ParkWise AI transforms reactive traffic management into proactive intelligence delivery.
+- Detects traffic and parking congestion hotspots with DBSCAN-based clustering.
+- Forecasts future violation activity using historical patterns.
+- Provides an AI traffic copilot for natural-language operational questions.
+- Visualizes city-wide risk on an interactive map intelligence layer.
+- Processes live camera feeds, OCR evidence, and number plate records.
+- Generates executive reports and enforcement recommendations.
+- Supports role-based authentication for administrators, analysts, officers, and guests.
 
----
+### Dataset
 
-## The Problem We Solve
-
-Cities face a growing mismatch between enforcement resources and the real-world scale of traffic violations. Traditional traffic monitoring is often fragmented, manual, and delayed. Analysts may receive reports days later, while officers work with limited visibility about where to position patrols effectively.
-
-### Why this matters
-
-- Traffic congestion often worsens because repeated parking violations reduce road capacity.
-- Enforcement teams may not know which intersections need immediate attention.
-- Decision-makers lack predictive visibility into emerging problem zones.
-- Most systems describe incidents after the fact, rather than helping teams prepare ahead.
-
-### Core pain points
-
-1. Low situational awareness for patrol teams.
-2. No clear ranking of congestion-prone zones.
-3. Limited ability to forecast short-term risk.
-4. Poor traceability between evidence, violations, and operational interventions.
-5. Difficulty translating raw traffic datasets into decisions.
-
-ParkWise AI addresses these challenges by turning datasets into measurable operational insight.
+- 298,445 real-world parking violation records
+- Bengaluru traffic dataset
+- Multiple police stations and junctions
+- Historical violation trends across date, time, station, and location dimensions
 
 ---
 
-## Our Solution
+## Problem Statement
 
-ParkWise AI offers an end-to-end platform that:
+Cities often manage traffic enforcement reactively. Raw violation records, camera observations, and station-level reports are scattered across systems, making it difficult to answer the most important questions in time:
 
-- ingests large-scale traffic and violation records,
-- cleans and validates the dataset,
-- trains forecasting and hotspot detection models,
-- stores and exposes results through a unified API,
-- visualizes trends through dashboards and geospatial maps,
-- assists users with a natural language AI copilot,
-- provides recommendations for enforcement prioritization.
+- Where are the recurring congestion hotspots?
+- Which junctions need immediate patrol coverage?
+- Which patterns are likely to worsen in the next few days?
+- How can evidence be organized for operational follow-up?
+- How do we turn traffic data into decisions, not just charts?
 
-The platform is built around a simple idea: if a city can understand where congestion risk is rising and why, it can respond faster and more intelligently.
+Without predictive and spatial intelligence, authorities are forced to act after congestion has already escalated.
 
 ---
 
-## Why ParkWise AI Stands Out
+## Solution Architecture
 
-ParkWise AI is not just a dashboard. It is a complete intelligence stack for smart city operations.
+Smart City Traffic Intelligence solves this by combining four layers:
 
-### It combines
+1. Data ingestion and normalization from CSV and operational sources.
+2. AI/ML model training for hotspot detection and violation forecasting.
+3. Interactive intelligence surfaces for dashboard, map, copilot, and reports.
+4. Secure operational tooling for evidence, camera feeds, authentication, and role-based access.
 
-- Data engineering for ingestion and validation
-- Machine learning for forecast and hotspot analysis
-- GIS-style visualization for spatial interpretation
-- Analytics for planning and operational reporting
-- AI assistance for decision support
-- Role-based workflow design for different city teams
-
-This means the platform can support not only technical users but also officers, analysts, planners, and administrators.
+The architecture is intentionally modular so each capability can evolve independently while sharing the same data backbone.
 
 ---
 
-## Key Features
+## Feature List
 
-### Authentication & Access Control
+### Core Intelligence
 
-- Secure login and role-based user access.
-- Separate workflows for administrators, analysts, and officers.
-- Audit-friendly access patterns for protected operational dashboards.
+- Executive Dashboard with city-wide KPIs and summary cards.
+- Digital Twin Command Center for operational monitoring.
+- Interactive Map Intelligence with hotspot overlays and geo-visualization.
+- DBSCAN Hotspot Detection for dense violation clusters.
+- Violation Forecasting for short-term planning and trend visibility.
+- Enforcement Recommendation Engine for patrol prioritization.
+- AI Traffic Intelligence Copilot for natural-language insights.
+- Traffic Analytics for temporal and spatial reporting.
 
-### Role-Based Access
+### Operational Modules
 
-- **Admin**: system oversight, user administration, and platform-level controls.
-- **Analyst**: forecasting, analytics, reports, and training workflows.
-- **Officer**: operational map views, patrol guidance, and prioritized recommendations.
-
-### Dataset Ingestion
-
-- Support for large traffic and violation datasets.
-- CSV ingestion pipeline for structured records.
-- Validation hooks for data quality and consistency.
-
-### Model Training Center
-
-- Dataset validation and statistics.
-- Feature engineering previews.
-- Training workflows for hotspot and forecast models.
-- Model registry support and metric tracking.
-
-### Forecasting Engine
-
-- Daily, weekly, and monthly forecasting outputs.
-- Time-based analysis using historical patterns.
-- Operational forecast summaries for enforcement planning.
-
-### Hotspot Detection
-
-- Spatial clustering of repeated violations.
-- Density, recurrence, and peak-hour analysis.
-- Risk scoring for prioritized intervention.
-
-### Map Intelligence
-
-- Interactive geospatial dashboard.
-- Heatmaps and hotspot overlays.
-- Clusters and risk zones for quick operational interpretation.
-
-### Traffic Analytics
-
-- Temporal visualization by hour, weekday, and month.
-- Station-level analysis and violation trend summaries.
-- Insights into high-priority operational zones.
-
-### AI Copilot
-
-- Natural language questions about current traffic conditions.
-- Database-grounded responses with source summaries.
-- Support for hotspot, forecast, and recommendation queries.
-
-### Reports & Recommendations
-
-- Executive summaries.
-- Exportable analytics outputs.
-- Recommendations aligned with real operational signals.
+- Executive Reports with export-ready summaries.
+- Model Training Center with metrics, artifacts, and training controls.
+- Live Camera Intelligence for feed-based monitoring.
+- OCR and number plate recognition for evidence enrichment.
+- Evidence Vault for traceable media and operational records.
+- Data Ingestion Pipeline for CSV onboarding.
+- What-If Scenario Simulator for planning and response testing.
+- Role-Based Authentication with JWT.
 
 ---
 
-## System Architecture
-
-### High-Level Overview
+## AI / ML Pipeline
 
 ```mermaid
 flowchart LR
-    A[Users\nAdmin / Analyst / Officer] --> B[Frontend\nReact + TypeScript]
-    B --> C[Backend API\nFastAPI]
-    C --> D[(PostgreSQL Database)]
-    C --> E[Training Pipeline]
-    C --> F[Forecast Engine]
-    C --> G[Hotspot Engine]
-    C --> H[AI Copilot Service]
-    E --> D
-    F --> D
-    G --> D
-    H --> D
-    D --> B
+    A[Raw Traffic Dataset] --> B[Ingestion Pipeline]
+    B --> C[Cleaning & Validation]
+    C --> D[Feature Engineering]
+    D --> E[Hotspot Detection Model]
+    D --> F[Forecasting Model]
+    D --> G[Recommendation Logic]
+    E --> H[Model Registry]
+    F --> H
+    G --> I[Operational Insights]
+    H --> J[Dashboard / Reports / Copilot]
+    I --> J
 ```
 
-### Full Platform Architecture
+### Pipeline stages
+
+- Data ingestion: CSV records are loaded, normalized, and validated.
+- Feature engineering: time, location, and station context are prepared for modeling.
+- Hotspot detection: clustering identifies spatially dense enforcement zones.
+- Forecasting: historical trends are converted into future activity estimates.
+- Insight generation: model outputs are surfaced through dashboard, map, copilot, and reports.
+
+---
+
+## System Architecture Diagram
 
 ```mermaid
 flowchart TB
-    subgraph UI[Frontend Layer]
-        U1[Dashboard]
-        U2[Map Intelligence]
-        U3[Forecast Page]
-        U4[Reports]
-        U5[Training Center]
-        U6[AI Copilot]
+    U[Users\nAdmin / Analyst / Officer / Guest]
+
+    subgraph FE[Frontend]
+        A1[Dashboard]
+        A2[Command Center]
+        A3[Map Intelligence]
+        A4[Forecasting UI]
+        A5[Reports & Training]
+        A6[AI Copilot]
+        A7[Camera & Evidence Views]
     end
 
-    subgraph API[Backend Layer]
-        A1[Authentication Routes]
-        A2[Analytics Service]
-        A3[Forecast Service]
-        A4[Hotspot Service]
-        A5[Recommendation Service]
-        A6[Training Service]
-        A7[Copilot Insights Layer]
+    subgraph API[FastAPI Backend]
+        B1[Auth Service]
+        B2[Analytics Service]
+        B3[Hotspot Engine]
+        B4[Forecast Engine]
+        B5[Training Pipeline]
+        B6[OCR / Evidence Service]
+        B7[Recommendation Engine]
     end
 
-    subgraph DATA[Persistence & Models]
-        D1[(Violation Records)]
-        D2[(Hotspot Cache)]
-        D3[(Forecast Cache)]
-        D4[(Model Registry)]
-        D5[(Model Metrics)]
-        D6[(Evidence Records)]
+    subgraph DB[Persistence Layer]
+        C1[(PostgreSQL)]
+        C2[(Model Registry)]
+        C3[(Model Metrics)]
+        C4[(Forecast Cache)]
+        C5[(Hotspot Records)]
+        C6[(Evidence Records)]
     end
 
-    U1 --> A2
-    U2 --> A4
-    U3 --> A3
-    U4 --> A2
-    U5 --> A6
-    U6 --> A7
-
-    A2 --> D1
-    A2 --> D2
-    A3 --> D3
-    A4 --> D2
-    A5 --> D1
-    A5 --> D2
-    A6 --> D4
-    A6 --> D5
-    A7 --> D1
-    A7 --> D2
-    A7 --> D3
-    A7 --> D6
+    U --> FE
+    FE --> API
+    API --> DB
+    DB --> FE
 ```
 
-### Analytics and Intelligence Pipeline
+---
+
+## Database Flow Diagram
 
 ```mermaid
 flowchart LR
-    DS[Traffic Dataset] --> ING[Data Ingestion]
-    ING --> CLEAN[Cleaning & Validation]
-    CLEAN --> FE[Feature Engineering]
-    FE --> TRAIN[Model Training]
-    TRAIN --> REG[Model Registry]
-    REG --> FORE[Forecasting Engine]
-    REG --> HOT[Hotspot Engine]
-    FORE --> DB[(Database)]
-    HOT --> DB
-    DB --> DASH[Dashboard]
-    DB --> MAP[Map Intelligence]
-    DB --> COP[AI Copilot]
-    DB --> REP[Reports]
+    V[Violation Records] --> S[SQLAlchemy Models]
+    S --> A[Analytics Queries]
+    S --> H[Hotspot Detection]
+    S --> F[Forecast Generation]
+    S --> R[Recommendations]
+    S --> C[Copilot Context]
+
+    H --> M[(Hotspot Cache / Registry)]
+    F --> F1[(Forecast Cache)]
+    A --> M1[(Model Metrics)]
+    R --> E[(Evidence Vault)]
+    C --> D[(Dashboard & Map Views)]
 ```
 
 ---
 
-## End-to-End Data Flow
+## User Workflow Diagram
 
 ```mermaid
 flowchart TD
-    A[Dataset] --> B[Ingestion]
-    B --> C[Cleaning]
-    C --> D[Training]
-    D --> E[Forecasting]
-    E --> F[Hotspot Detection]
-    F --> G[Database]
-    G --> H[Dashboard]
-    G --> I[Map]
-    G --> J[AI Copilot]
-    G --> K[Recommendations]
+    L[Login] --> D[Dashboard]
+    D --> M[Map Intelligence]
+    D --> C[Command Center]
+    D --> F[Forecasting]
+    D --> T[Training Center]
+    D --> R[Reports]
+    D --> A[AI Copilot]
+    D --> V[Live Camera & Evidence]
+    M --> E[Enforcement Planning]
+    F --> P[Proactive Deployment]
+    A --> Q[Ask Questions in Natural Language]
 ```
 
-### Flow Explanation
+---
 
-1. A raw traffic dataset is imported.
-2. The backend validates and standardizes records.
-3. Training pipelines generate forecast and hotspot models.
-4. Results are stored in the database.
-5. Dashboards and maps consume the stored outputs.
-6. The AI Copilot interprets the same records to answer operational questions.
-7. Recommendations are generated from live analytics signals.
+## Module Breakdown
+
+### Frontend
+
+- React + TypeScript + Vite application shell.
+- Map and dashboard views for rapid intelligence consumption.
+- Page-level modules for analytics, forecast, reports, training, and camera intelligence.
+- Centralized API wrapper with request timeout handling.
+
+### Backend
+
+- FastAPI route layer for auth, analytics, training, forecasting, and evidence.
+- Service layer for hotspot detection, forecast generation, recommendations, and ingestion.
+- SQLAlchemy models for violations, models, forecasts, evidence, and users.
+- JWT authentication and role-based route protection.
+
+### AI / Data Layer
+
+- DBSCAN for spatial hotspot detection.
+- Forecasting models for time-series trend prediction.
+- OCR support for camera evidence enrichment.
+- Recommendation logic for operational prioritization.
 
 ---
 
-## AI Pipeline Flow
+## Screenshots
 
-```mermaid
-flowchart TD
-    A[Traffic Dataset] --> B[Feature Engineering]
-    B --> C[Forecast Model]
-    B --> D[Hotspot Model]
-    C --> E[Risk Analysis]
-    D --> E
-    E --> F[Recommendations]
-    F --> G[Operational Actions]
-```
+### Authentication and onboarding
 
-### Pipeline Details
+<div align="center">
 
-- The forecast model uses temporal patterns to estimate future violation behavior.
-- The hotspot model identifies spatial clusters of recurring violations.
-- Risk analysis combines historical intensity, recurrence, and peak-hour behavior.
-- Recommendations convert these signals into patrol and enforcement actions.
-
----
-
-## Training Center
-
-The Training Center is the model operations layer of the platform. It allows analysts to inspect datasets, validate quality, and run training workflows with visibility into model outputs.
-
-### Responsibilities
-
-- analyze dataset coverage and structure,
-- inspect record distribution by station, violation type, and vehicle category,
-- perform feature engineering steps,
-- run training jobs for relevant model components,
-- persist model metadata in a registry,
-- review metrics after each training run.
-
-### Training Workflow
-
-```mermaid
-flowchart LR
-    A[Dataset Validation] --> B[Statistics Review]
-    B --> C[Feature Engineering]
-    C --> D[Training Run]
-    D --> E[Model Registry]
-    E --> F[Metrics Dashboard]
-```
-
-### Training Center Outputs
-
-- training status summaries,
-- dataset statistics,
-- model artifact references,
-- scorecards for model comparisons,
-- registry records for reproducibility.
-
----
-
-## Forecasting Engine
-
-The forecasting engine estimates the future burden of violations based on historical patterns in the dataset.
-
-### Forecast Horizons
-
-#### 1-Day Forecast
-
-- Near-term expectations for upcoming daily activity.
-- Useful for immediate scheduling and deployment planning.
-
-#### 7-Day Forecast
-
-- Weekly outlook to inform daily enforcement strategy.
-- Helps identify whether risk is increasing or stabilizing.
-
-#### 30-Day Forecast
-
-- Longer-range planning and resource estimation.
-- Useful for budget, staffing, and operational planning.
-
-### Forecast Visualization
-
-The frontend provides charts for:
-
-- predicted daily volumes,
-- confidence bounds,
-- peak-hour estimates,
-- enforcement burden recommendations,
-- daily and weekly trend summaries.
-
----
-
-## Hotspot Detection
-
-The hotspot engine identifies high-density concentration zones where repeated violations create significant traffic and operational risk.
-
-### Core logic
-
-- repeated spatial proximity between violation points,
-- cumulative density across clusters,
-- peak-hour overlap,
-- recurrence over time,
-- station and junction-based context.
-
-### Outputs
-
-- risk score,
-- priority score,
-- impact category,
-- recommended enforcement action,
-- hotspot rank and metadata.
-
-### Risk Scoring Signal Mix
-
-```text
-Risk Score =
-  (congestion influence)
-  + (density contribution)
-  + (recurrence contribution)
-  + (peak-hour contribution)
-  + (validation confidence factor)
-```
-
-This allows the platform to highlight the most operationally important zones rather than just the most frequently mentioned locations.
-
----
-
-## Map Intelligence
-
-The map layer is the visual command surface of the platform.
-
-### Included capabilities
-
-- interactive GIS dashboard,
-- violation point overlays,
-- hotspot area clustering,
-- risk-zone highlighting,
-- heatmap-based density interpretation,
-- station-level and junction-level focus.
-
-### Map Interactions
-
-- zoom in/out for detail,
-- filter by station, violation type, vehicle type, and validation status,
-- toggle hotspot clusters and violation points,
-- focus on selected high-priority route segments,
-- inspect recommended operational actions per hotspot.
-
-### Visual Design Principles
-
-- maintain legibility in dark mode,
-- preserve contrast between severity levels,
-- avoid excessive saturation,
-- ensure that critical hotspots remain clearly recognizable.
-
----
-
-## AI Copilot
-
-The AI Copilot is designed to assist users with natural language traffic intelligence questions.
-
-### Query Types Supported
-
-- “Which hotspot is most critical?”
-- “What violations increased this week?”
-- “Which station needs more officers?”
-- “What will happen tomorrow?”
-- “Show evidence related to this vehicle number.”
-- “Summarize the city status.”
-
-### Copilot Behavior
-
-- understands intent from the question,
-- retrieves relevant datasets,
-- summarizes current conditions,
-- cross-references hotspots, forecasts, and evidence,
-- returns operationally useful insights rather than generic answers.
-
-### What the Copilot can do
-
-- hotspot analysis,
-- forecast analysis,
-- violation pattern review,
-- officer deployment suggestions,
-- camera and evidence triage support,
-- executive briefing generation.
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
+| Login | Data Ingestion |
 |---|---|
-| Frontend | React, TypeScript, Vite, Tailwind-style UI system, Recharts, Framer Motion, Lucide Icons |
-| Backend | FastAPI, SQLAlchemy, Pydantic, Python, Uvicorn |
-| Database | PostgreSQL, SQLAlchemy models, query optimization |
-| AI / ML | Pandas, NumPy, Scikit-learn, DBSCAN, forecasting routines, model metrics |
-| GIS / Visualization | Map-based overlays, clustering logic, spatial analytics |
-| Deployment | Docker Compose, environment-based configuration |
-| Data Processing | CSV ingestion, feature preparation, analytics pipelines |
+| ![Login](docs/screenshots/login.jpg) | ![Data Ingestion](docs/screenshots/data-ingestion.jpg) |
+
+</div>
+
+### Core intelligence views
+
+<div align="center">
+
+| Dashboard | Command Center | Map Intelligence |
+|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Command Center](docs/screenshots/command-center.jpg) | ![Map Intelligence](docs/screenshots/map-intelligence.jpg) |
+
+</div>
+
+### Forecasting and enforcement
+
+<div align="center">
+
+| Forecast | Enforcement | AI Copilot |
+|---|---|---|
+| ![Forecast](docs/screenshots/forecast.jpg) | ![Enforcement](docs/screenshots/enforcement.jpg) | ![AI Copilot](docs/screenshots/ai-copilot.jpg) |
+
+</div>
+
+### Analytics and reporting
+
+<div align="center">
+
+| Analytics | Reports | Training Center |
+|---|---|---|
+| ![Analytics](docs/screenshots/analytics.jpg) | ![Reports](docs/screenshots/reports.jpg) | ![Training Center](docs/screenshots/training-center.jpg) |
+
+</div>
+
+### Model and live operations
+
+<div align="center">
+
+| Model Metrics | Live Camera | Simulator |
+|---|---|---|
+| ![Model Metrics](docs/screenshots/model-metrics.jpg) | ![Live Camera](docs/screenshots/live-camera.jpg) | ![Simulator](docs/screenshots/simulator.jpg) |
+
+</div>
 
 ---
 
-## Data Model Highlights
+## Machine Learning Models
 
-The platform relies on several persistent entities to support analytics and reporting.
+### 1. DBSCAN Hotspot Detection
 
-### Core tables
+DBSCAN is used to identify spatially dense clusters of violations without requiring a pre-defined number of clusters. This is well suited to traffic data because enforcement hotspots are naturally irregular in shape and density.
 
-- `Violation`
-- `Hotspot`
-- `ForecastCache`
-- `ModelMetric`
-- `ModelRegistry`
-- `EvidenceRecord`
-- `CameraFeed`
+Why it works here:
 
-### Dataset characteristics
+- Detects dense junction-level clusters.
+- Handles noise and outlier violations well.
+- Adapts to real city layouts better than fixed-grid approaches.
 
-- large-scale violation history,
-- structured metadata like timestamp, station, route, vehicle, and type,
-- geolocation fields for spatial analytics,
-- validation fields for operational confidence.
+Output:
+
+- hotspot clusters
+- noise count
+- cluster coverage metrics
+- hotspot intensity score
+
+### 2. Forecasting Engine
+
+The forecasting engine uses historical daily violation counts to estimate future congestion activity. It produces short-term trend projections for operational planning.
+
+Why it matters:
+
+- Helps teams prepare for upcoming risk spikes.
+- Supports weekly deployment planning.
+- Gives a forward-looking view instead of only historical reporting.
+
+Output:
+
+- tomorrow forecast
+- 7-day forecast
+- 30-day forecast
+- RMSE / MAE-based model quality signals
+
+### 3. AI Traffic Copilot
+
+The copilot acts as a natural-language intelligence layer on top of the platform. It is grounded in platform data and can summarize hotspots, trends, forecasts, and recommendations in natural language.
+
+Use cases:
+
+- Ask where hotspots are concentrated.
+- Ask which stations are experiencing rising violations.
+- Ask for enforcement priorities or summary trends.
+
+### 4. OCR Pipeline
+
+The OCR and number plate recognition flow supports evidence capture from camera feeds.
+
+Typical steps:
+
+- ingest live or uploaded frames,
+- detect text and license plate patterns,
+- associate evidence with violation records,
+- store traceable artifacts in the evidence vault.
+
+---
+
+## DBSCAN Hotspot Detection Explanation
+
+The platform uses DBSCAN because traffic hotspots are not evenly distributed in a grid. A single junction can accumulate violations in a tight spatial cluster, while nearby roads may remain quiet. DBSCAN identifies these dense areas without needing a fixed cluster count.
+
+Benefits:
+
+- No pre-specified cluster count required.
+- Robust to noise and outliers.
+- Good fit for geographic enforcement patterns.
+- Useful for discovering emerging problem zones.
+
+In this project, the hotspot engine converts latitude and longitude into geographic coordinates, clusters the data, and returns a ranked operational view of hotspot risk.
+
+---
+
+## Forecasting Engine Explanation
+
+The forecasting engine models daily violation volume from historical records. It uses time-aware features such as day index, weekday, and month to estimate future demand.
+
+Operational value:
+
+- anticipates near-term enforcement pressure,
+- supports shift planning,
+- provides early warning for congestion-prone periods,
+- gives city teams a simple trend-based forecast layer.
+
+The system persists forecast outputs into the database so the frontend can show future volume predictions consistently across dashboard and reports.
+
+---
+
+## AI Copilot Explanation
+
+The AI copilot is designed as an intelligence assistant for city operations. It is not just a chatbot. It is grounded in platform data and can summarize hotspots, trends, forecasts, and recommendations in natural language.
+
+Practical examples:
+
+- “Where are the highest-risk zones today?”
+- “Which police stations need additional deployment?”
+- “What changed in the last 7 days?”
+- “Summarize the strongest hotspot clusters.”
+
+The goal is to reduce friction between raw analytics and action.
+
+---
+
+## OCR Pipeline Explanation
+
+The OCR pipeline supports live camera intelligence and evidence collection.
+
+Flow:
+
+1. Capture a camera frame or uploaded image.
+2. Run image preprocessing and OCR.
+3. Extract readable text and license plate candidates.
+4. Associate the result with a violation or evidence record.
+5. Store the artifact in the evidence vault for review and audit.
+
+This creates a traceable chain from camera feed to operational record.
+
+---
+
+## Performance Metrics
+
+The current pipeline was optimized to keep runtime practical on the real dataset.
+
+### Verified benchmark snapshot
+
+- Training dataframe build: capped at 20,000 rows for model training workflow.
+- Hotspot model run: optimized by sampling coordinates for clustering.
+- Forecast model run: fast daily aggregation and regression path.
+- Full pipeline runtime: under 1 second in direct local execution on the capped path.
+
+### Model outputs from the real dataset
+
+- Hotspot detection returns cluster counts, coverage, and silhouette-based quality signals.
+- Forecasting returns RMSE, MAE, and normalized accuracy values.
+- The platform persists metrics and model registry entries after training.
+
+> Note: the repository also contains real-world data and generated artifacts in local development history. The updated ignore rules prevent future generated files from being pushed.
+
+---
+
+## API Overview
+
+### Authentication
+
+- `POST /api/auth/login`
+- `POST /api/auth/signup`
+- `POST /api/auth/refresh`
+- `GET /api/auth/profile`
+
+### Intelligence & Analytics
+
+- `GET /api/dashboard/kpis`
+- `GET /api/analytics/dashboard`
+- `GET /api/temporal-analytics`
+- `GET /api/copilot`
+- `GET /api/models`
+
+### Operational Modules
+
+- `GET /api/map`
+- `GET /api/hotspots`
+- `GET /api/forecast`
+- `GET /api/recommendations`
+- `GET /api/command-center`
+- `GET /api/training-center`
+- `POST /api/training-center/train`
+
+### Evidence and Camera
+
+- `GET /api/camera-center`
+- `GET /api/evidence`
+- `POST /api/evidence`
+- `POST /api/upload`
+
+---
+
+## Dataset Information
+
+### Source characteristics
+
+- Real-world Bengaluru parking violation dataset.
+- 298,445 total records.
+- Multiple police stations and junctions.
+- Historical date, time, and geo-location coverage.
+
+### Useful fields
+
+- Violation type
+- Latitude and longitude
+- Police station
+- Junction name
+- Validation status
+- Created date and time
+- Time-derived features such as weekday and month
+
+### Why the dataset matters
+
+The dataset is rich enough to support spatial clustering, temporal forecasting, operational summaries, and enforcement planning. It mirrors the type of messy, city-scale data real traffic authorities work with.
 
 ---
 
 ## Project Structure
 
 ```text
-.
+Smart-City-Traffic-Intelligence/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
-│   │   │   └── routes.py
 │   │   ├── auth/
-│   │   │   └── auth.py
-│   │   ├── config.py
-│   │   ├── database.py
-│   │   ├── main.py
 │   │   ├── models/
-│   │   │   └── models.py
 │   │   ├── schemas/
-│   │   │   └── schemas.py
-│   │   ├── services/
-│   │   │   ├── analytics.py
-│   │   │   ├── congestion.py
-│   │   │   ├── export.py
-│   │   │   ├── forecast.py
-│   │   │   ├── hotspots.py
-│   │   │   ├── ingestion.py
-│   │   │   ├── recommendations.py
-│   │   │   └── training.py
-│   ├── alembic/
-│   ├── artifacts/
-│   │   └── models/
+│   │   └── services/
 │   ├── scripts/
-│   │   └── ingest.py
 │   ├── tests/
-│   ├── requirements.txt
-│   └── Dockerfile
+│   ├── Dockerfile
+│   └── requirements.txt
+├── data/
+│   └── Bengaluru parking violation datasets
+├── docs/
+│   └── screenshots/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
 │   │   ├── lib/
-│   │   ├── pages/
-│   │   ├── assets/
-│   │   ├── App.tsx
-│   │   ├── main.tsx
-│   │   └── index.css
-│   ├── package.json
-│   ├── vite.config.ts
-│   └── Dockerfile
-├── data/
-│   ├── jan_to_may_police_violation.csv
-│   └── jan_to_may_police_violation_anonymized.csv
-├── docs/
-│   └── screenshots/
+│   │   └── pages/
+│   ├── public/
+│   ├── Dockerfile
+│   └── package.json
 ├── docker-compose.yml
 └── README.md
 ```
 
 ---
 
-## Installation
+## Installation Guide
 
 ### Prerequisites
 
-Make sure the following tools are installed:
-
-- Python 3.12+
-- Node.js 20+
-- npm or pnpm
-- PostgreSQL 16+
-- Docker (optional but recommended)
+- Python 3.12 or newer
+- Node.js 18 or newer
+- PostgreSQL 15 or newer
 - Git
 
-### Recommended System Requirements
+### Clone the repository
 
-| Requirement | Minimum |
-|---|---|
-| RAM | 8 GB |
-| CPU | 4 core |
-| Storage | 5 GB |
-| Network | Internet access for package installation |
+```bash
+git clone https://github.com/ShaniPratapSingh/Smart-City-Traffic-Intelligence.git
+cd Smart-City-Traffic-Intelligence
+```
+
+---
+
+## Backend Setup
+
+### 1. Create and activate a virtual environment
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure environment variables
+
+Copy the example file and update values as needed.
+
+```bash
+cp .env.example .env
+```
+
+### 4. Run the backend
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The API will be available at `http://localhost:8000`.
+
+---
+
+## Frontend Setup
+
+### 1. Install dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+### 3. Run the frontend
+
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
 
 ---
 
 ## Environment Variables
 
-The backend uses environment-driven configuration. Example values are listed below.
+### Backend `.env`
 
 ```env
-DATABASE_URL=postgresql://parkwise:parkwise@localhost:5432/parkwise
-JWT_SECRET=parkwise-dev-secret-change-in-production
-SECRET_KEY=parkwise-dev-secret-change-in-production
+DATABASE_URL=postgresql://user:password@localhost:5432/smart_city
+SECRET_KEY=replace-with-secure-secret
+JWT_SECRET=replace-with-secure-secret
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=480
 CSV_PATH=../data/jan_to_may_police_violation.csv
-CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 OPENAI_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
@@ -604,485 +619,58 @@ MAPMYINDIA_CLIENT_ID=
 MAPMYINDIA_CLIENT_SECRET=
 ```
 
-### Notes
+### Frontend `.env`
 
-- Keep secrets out of version control.
-- For local development, create a `.env` file in the backend directory.
-- For production deployment, store secrets in a secure provider.
+```env
+VITE_API_BASE_URL=http://localhost:8000/api
+VITE_MAP_PROVIDER=osm
+VITE_MAPMYINDIA_API_KEY=
+```
 
 ---
 
-## Backend Setup
+## Performance Notes
 
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate      # macOS / Linux
-# .venv\Scripts\activate       # Windows
-pip install -r requirements.txt
-```
-
-### Database Setup
-
-If you are using a local PostgreSQL instance:
-
-```bash
-createdb parkwise
-```
-
-Then update your `.env` file with the correct `DATABASE_URL`.
-
-### Ingest Dataset
-
-```bash
-python scripts/ingest.py
-```
-
-This step loads the traffic violation dataset into the database and prepares the application for analytics use.
-
-### Start Backend API
-
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-The API will be available at:
-
-- http://localhost:8000
-- http://localhost:8000/docs (Swagger UI)
+- The training pipeline uses a capped row window for practical local training.
+- Hotspot clustering uses coordinate sampling to avoid large clustering overhead on oversized datasets.
+- API calls use timeout-aware request handling on the frontend.
+- The app is structured for deployment with Docker and environment-based configuration.
 
 ---
 
-## Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The frontend typically runs at:
-
-- http://localhost:5173
-
----
-
-## Docker Setup
-
-The project includes a Docker Compose configuration for running the full stack.
-
-```bash
-docker compose up --build
-```
-
-### Service mappings
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend API | http://localhost:8000 |
-| PostgreSQL | localhost:5432 |
-
----
-
-## Run Locally
-
-### Step 1: Start the database
-
-Use PostgreSQL or Docker Compose.
-
-### Step 2: Install backend dependencies
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-### Step 3: Ingest the dataset
-
-```bash
-python scripts/ingest.py
-```
-
-### Step 4: Start the backend
-
-```bash
-uvicorn app.main:app --reload --port 8000
-```
-
-### Step 5: Install frontend dependencies
-
-```bash
-cd ../frontend
-npm install
-npm run dev
-```
-
-### Step 6: Open the application
-
-Visit the local frontend URL to begin using the platform.
-
----
-
-## API Overview
-
-ParkWise AI exposes a wide range of REST APIs for dashboard, analytics, enforcement, and training workflows.
-
-### Authentication APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/auth/login` | POST | Authenticate a user |
-| `/api/auth/register` | POST | Create a new user |
-| `/api/auth/me` | GET | Retrieve current user profile |
-| `/api/auth/sessions` | GET | List active sessions |
-
-### Dataset & Analytics APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/violations` | GET | Fetch violation records |
-| `/api/violations/filters` | GET | Retrieve available filter values |
-| `/api/dashboard/kpis` | GET | Get dashboard KPI summary |
-| `/api/analytics/dashboard` | GET | Get analytics snapshot |
-| `/api/analytics/temporal` | GET | Retrieve temporal analytics |
-| `/api/summary` | GET | Fetch executive summary |
-
-### Forecast & Recommendation APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/forecast` | GET | Run forecast generation |
-| `/api/recommendations` | GET | Generate enforcement recommendations |
-| `/api/simulation` | POST | Preview simulation outcomes |
-
-### Hotspot & Map APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/hotspots` | GET | Fetch hotspot ranking results |
-| `/api/hotspots/{rank}` | GET | Fetch a specific hotspot |
-| `/api/command-center` | GET | Retrieve command-center style metrics |
-
-### Evidence, Camera & Copilot APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/evidence` | GET | Retrieve evidence records |
-| `/api/evidence/upload` | POST | Upload supporting evidence |
-| `/api/camera-center` | GET | Fetch camera center data |
-| `/api/camera-center/connect` | POST | Connect a camera stream |
-| `/api/copilot` | GET | Retrieve copilot intelligence summary |
-
-### Training APIs
-
-| Endpoint | Method | Purpose |
-|---|---|---|
-| `/api/training-center` | GET | Retrieve training dashboard data |
-| `/api/training-center/train` | POST | Trigger model training |
-| `/api/models` | GET | Fetch model metrics and registry data |
-
----
-
-## Screenshots
-
-The screenshots below are placeholders for a polished project showcase. Replace them with real visuals before publishing.
-
-### Dashboard
-
-![Dashboard Screenshot](docs/screenshots/dashboard.png)
-
-### Map Intelligence
-
-![Map Intelligence Screenshot](docs/screenshots/map.png)
-
-### Forecasts
-
-![Forecast Screenshot](docs/screenshots/forecast.png)
-
-### Training Center
-
-![Training Center Screenshot](docs/screenshots/training.png)
-
-### AI Copilot
-
-![AI Copilot Screenshot](docs/screenshots/copilot.png)
-
-### Reports
-
-![Reports Screenshot](docs/screenshots/reports.png)
-
----
-
-## Performance & Scalability
-
-The project is designed to work with large operational datasets.
-
-### Dataset size
-
-- Over **298,445** violation records are part of the dataset footprint.
-- The ingestion and analytics layers are built to handle large CSV-based traffic inputs.
-- The database-backed architecture supports scalable querying and reporting.
-
-### Scalability considerations
-
-- Database indexing and filtering improve query responsiveness.
-- Aggregation endpoints reduce workload for dashboard visualizations.
-- Backend services are structured so analytics logic can evolve independently.
-- The system is suitable for expansion into real-time feeds, evidence systems, and GIS infrastructure.
-
----
-
-## Security & Governance Considerations
-
-This project is intended for operational contexts and should be configured carefully in production.
-
-### Recommended controls
-
-- rotate JWT and API secrets,
-- use environment variables for secret management,
-- restrict admin endpoints to approved users,
-- enable HTTPS in deployment,
-- audit generated reports and evidence access,
-- maintain clear ownership of model artifacts and training outputs.
-
----
-
-## Demo & Showcase Notes
-
-For hackathon, portfolio, or candidate showcase use cases, the project can be presented as:
-
-- a smart-city intelligence platform,
-- a traffic operations dashboard,
-- a geospatial anomaly detector,
-- an AI-assisted enforcement planning tool,
-- a dataset-to-decision pipeline.
-
-When presenting, emphasize:
-
-- end-to-end data processing,
-- real geospatial intelligence,
-- operational recommendations,
-- explainable model outputs,
-- practical value for city planners and traffic officers.
-
----
-
-## Future Roadmap
-
-ParkWise AI is designed for continued evolution.
-
-### Short-term roadmap
-
-- improve model evaluation reporting,
-- add richer geospatial analytics,
-- add more operational filters and search.
-
-### Medium-term roadmap
-
-- integrate computer vision for image-based detection,
-- add OCR pipelines for evidence extraction,
-- expand alerting for anomaly detection.
-
-### Long-term roadmap
-
-- build a digital twin city layer,
-- add live camera intelligence,
-- create an evidence vault with stronger validation workflows,
-- support smart enforcement planning at district level,
-- connect with external traffic, weather, and transit data.
+## Future Enhancements
+
+- Add model comparison and experiment tracking.
+- Introduce background jobs for long-running training.
+- Add richer map filtering and station-level drill-downs.
+- Expand OCR evidence automation and review workflows.
+- Add streaming camera analytics and alerting.
+- Ship a production deployment profile for cloud hosting.
 
 ---
 
 ## Contributing
 
-Contributions are welcome.
-
-### How to contribute
+Contributions are welcome. If you want to improve the platform:
 
 1. Fork the repository.
 2. Create a feature branch.
-3. Make your changes.
-4. Run validation checks.
-5. Submit a pull request with a clear description.
+3. Make your changes with clear commits.
+4. Run the available tests and build checks.
+5. Open a pull request with a concise summary of what changed.
 
-### Contribution ideas
-
-- improve forecast model robustness,
-- improve map UX and accessibility,
-- add more analytics endpoints,
-- strengthen documentation,
-- improve model explainability.
-
----
-
-## Contributors
-
-- **Shani Pratap Singh**
+Please keep contributions aligned with the project goal: practical, production-minded smart city intelligence.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License.
-
-```text
-MIT License
-
-Copyright (c) 2026 ParkWise AI
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+This repository currently does not include a license file. If you plan to publish or reuse the project, add the license that matches your intended distribution model.
 
 ---
 
-## FAQ
+## Acknowledgments
 
-### Is ParkWise AI only for Bengaluru?
-
-The current implementation uses a Bengaluru-focused dataset, but the architecture is generalizable to other cities.
-
-### Can I use this with other datasets?
-
-Yes. The ingestion and analytics services are designed to support structured traffic and violation records with similar fields.
-
-### Does this project use real-time data?
-
-The current platform is primarily built around recorded datasets and analytics outputs, while the map and copilot layers are designed for future integration with live feeds.
-
-### Is the system suitable for production?
-
-It is a strong foundation for a production-grade platform, especially for analytics, planning, and internal operations workflows.
-
----
-
-## Quick Reference
-
-### Start backend
-
-```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/ingest.py
-uvicorn app.main:app --reload --port 8000
-```
-
-### Start frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Start with Docker
-
-```bash
-docker compose up --build
-```
-
----
-
-## Recommended Presentation Flow
-
-If you are presenting ParkWise AI in a demo, judges' session, or interview, this is a strong flow:
-
-1. Start with the problem statement.
-2. Explain how the dataset becomes operational intelligence.
-3. Show the map and hotspot detection.
-4. Demonstrate the forecast view.
-5. Show the training center and model registry.
-6. End with the AI Copilot and recommendations.
-
----
-
-## Portfolio Positioning
-
-ParkWise AI is a strong portfolio project because it demonstrates:
-
-- full-stack development,
-- backend API design,
-- geospatial thinking,
-- machine learning integration,
-- data visualization,
-- deployable architecture,
-- production-minded documentation.
-
----
-
-## Summary
-
-ParkWise AI is a practical platform that connects raw traffic records to real decisions. It gives cities a way to understand congestion risk, identify high-priority zones, estimate future patterns, and support enforcement teams with data-backed guidance.
-
-The repository is designed to showcase how modern AI, analytics, and software engineering can work together to improve urban operations.
-
----
-
-## Appendix A — Suggested Demo Script
-
-Use the following simple script for a live demo:
-
-- Open the dashboard and show KPI summaries.
-- Highlight the most critical hotspot.
-- Zoom into the map and toggle the hotspot layer.
-- Move to the forecast page and discuss the weekly pattern.
-- Open the AI Copilot and ask, “Which hotspot is most critical?”
-- Review recommendations and explain how they tie back to the data.
-
----
-
-## Appendix B — Example User Journeys
-
-### Analyst journey
-
-An analyst loads the dataset, reviews station distributions, runs training, and validates outputs before generating a report.
-
-### Officer journey
-
-An officer opens the map, sees high-priority zones, and uses the recommendation engine to decide where to deploy enforcement effort.
-
-### Admin journey
-
-An admin monitors access, oversees system configuration, and manages operational readiness.
-
----
-
-## Appendix C — Design Principles
-
-- clarity over complexity,
-- data-grounded recommendations,
-- strong visual contrast for decision-making,
-- role-appropriate workflows,
-- explainability and transparency.
-
----
-
-## Appendix D — What Makes the Project Valuable
-
-ParkWise AI emphasizes practical utility rather than abstract novelty. It helps answer real questions that city operations teams care about, while also demonstrating a strong software engineering foundation.
-
----
-
-## Appendix E — Closing Note
-
-This README is intended to reflect the seriousness of the platform and its readiness for professional review. The combination of analytics, forecasting, geospatial intelligence, and AI assistance makes the project suitable for both technical evaluation and real-world discussion.
+- Real-world Bengaluru traffic data used for the intelligence workflow.
+- OpenStreetMap and Leaflet for map visualization.
+- FastAPI, React, PostgreSQL, and scikit-learn for the core platform stack.
