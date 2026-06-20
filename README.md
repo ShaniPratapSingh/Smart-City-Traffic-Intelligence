@@ -674,3 +674,38 @@ This repository currently does not include a license file. If you plan to publis
 - Real-world Bengaluru traffic data used for the intelligence workflow.
 - OpenStreetMap and Leaflet for map visualization.
 - FastAPI, React, PostgreSQL, and scikit-learn for the core platform stack.
+
+---
+
+# 👨‍💻 Author
+
+Shani Pratap Singh
+
+AI/ML Enthusiast | Full-Stack Developer | Smart City Solutions Builder
+
+Developer of Smart City Traffic Intelligence Platform.
+
+Focused on:
+
+- Artificial Intelligence
+- Machine Learning
+- GIS Intelligence
+- Predictive Analytics
+- Smart City Technologies
+
+GitHub:
+[https://github.com/ShaniPratapSingh](https://github.com/ShaniPratapSingh)
+
+---
+
+# Project Credits
+
+Designed and Developed by
+
+Shani Pratap Singh
+
+This project demonstrates the use of Artificial Intelligence, Forecasting, GIS Intelligence, Hotspot Detection, and Decision Support Systems for smart city traffic management.
+
+---
+
+Built with ❤️ by Shani Pratap Singh
