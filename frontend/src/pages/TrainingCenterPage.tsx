@@ -331,7 +331,7 @@ export default function TrainingCenterPage() {
 
   const handleExportReport = async () => {
     try {
-      const response = await fetch('/api/export/report')
+      const response = await fetch(api.exportPdf())
       if (!response.ok) throw new Error('Failed to export report')
       const blob = await response.blob()
       const url = window.URL.createObjectURL(blob)

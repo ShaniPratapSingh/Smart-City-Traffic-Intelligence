@@ -1,11 +1,15 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import engine, Base, initialize_db
 from app.api.routes import router
 from app.config import get_settings
+from app.database import initialize_db
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("parkwise")
 
 settings = get_settings()
 
@@ -14,9 +18,11 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     try:
         initialize_db()
+        logger.info("Database initialization completed successfully.")
     except Exception as exc:
-        print(f"Warning: database initialization skipped: {exc}")
+        logger.warning("Database initialization skipped: %s", exc)
     yield
+    logger.info("Application shutdown complete.")
 
 
 app = FastAPI(

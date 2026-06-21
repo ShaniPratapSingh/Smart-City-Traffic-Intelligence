@@ -1,13 +1,15 @@
-from fastapi import APIRouter, Depends, Query, Request, UploadFile, File, Form, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
-from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
 import io
-import tempfile
+import logging
 import os
+import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
-from datetime import datetime, timedelta, timezone
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, StreamingResponse
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.models import AuditLog, CameraFeed, EvidenceRecord, PasswordResetToken, SessionRecord, User, Violation
@@ -63,6 +65,7 @@ from app.config import get_settings
 
 router = APIRouter(prefix="/api")
 settings = get_settings()
+logger = logging.getLogger(__name__)
 EVIDENCE_UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads" / "evidence"
 EVIDENCE_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 CAMERA_UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads" / "camera"
@@ -298,8 +301,8 @@ def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db
         db.add(reset_token)
         db.commit()
         log_audit(db, user.id, "password_reset_requested", f"Reset requested for {payload.email}")
-        reset_link = f"http://localhost:5173/reset-password?token={token_value}"
-        print(f"[DEV_PASSWORD_RESET] {reset_link}")
+        reset_link = f"{settings.frontend_url.rstrip('/')}/reset-password?token={token_value}"
+        logger.info("Password reset requested for %s -> %s", payload.email, reset_link)
     return {"message": "If an account exists, a secure reset link has been sent to the email address on file."}
 
 
