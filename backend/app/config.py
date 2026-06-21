@@ -10,7 +10,6 @@ class Settings(BaseSettings):
         env_file=Path(__file__).resolve().parents[1] / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
-        case_sensitive=True,
     )
 
     app_name: str = Field(default="ParkWise AI")
@@ -20,11 +19,7 @@ class Settings(BaseSettings):
     algorithm: str = Field(default="HS256", alias="ALGORITHM")
     access_token_expire_minutes: int = Field(default=480, alias="ACCESS_TOKEN_EXPIRE_MINUTES")
     csv_path: str = Field(default="../data/jan_to_may_police_violation.csv", alias="CSV_PATH")
-    cors_origins: list[str] = Field(
-        default_factory=lambda: ["http://localhost:5173", "http://localhost:3000"],
-        alias="CORS_ORIGINS",
-    )
-    frontend_url: str = Field(default="http://localhost:5173", alias="FRONTEND_URL")
+    cors_origins: list[str] = Field(default=["http://localhost:5173", "http://localhost:3000"], alias="CORS_ORIGINS")
     openai_api_key: str | None = Field(default=None, alias="OPENAI_API_KEY")
     gemini_api_key: str | None = Field(default=None, alias="GEMINI_API_KEY")
     groq_api_key: str | None = Field(default=None, alias="GROQ_API_KEY")

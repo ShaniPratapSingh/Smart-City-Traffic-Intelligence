@@ -4,12 +4,7 @@ from app.config import get_settings
 
 settings = get_settings()
 
-engine = create_engine(
-    settings.database_url,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
-)
+engine = create_engine(settings.database_url, pool_pre_ping=True, pool_size=10)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
@@ -101,7 +96,7 @@ def _ensure_auth_schema() -> None:
             conn.execute(text("ALTER TABLE sessions ADD COLUMN logout_time TIMESTAMPTZ"))
         if "device" not in session_columns:
             conn.execute(text("ALTER TABLE sessions ADD COLUMN device TEXT"))
-        elif inspector.dialect.name != "sqlite":
+        else:
             # Some existing databases may still use a short VARCHAR limit that
             # truncates long browser user-agent strings during signup/login.
             conn.execute(text("ALTER TABLE sessions ALTER COLUMN device TYPE TEXT"))
