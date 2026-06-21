@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { AppProvider, useApp } from '@/context/AppContext'
 import { Layout } from '@/components/Layout'
 import LoginPage from '@/pages/LoginPage'
@@ -68,6 +69,7 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <AppRoutes />
+        <SpeedInsights />
       </BrowserRouter>
     </AppProvider>
   )
