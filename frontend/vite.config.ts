@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { '@': path.resolve(__dirname, './src') },
     },
+    build: {
+      chunkSizeWarningLimit: 1600,
+    },
     server: {
       port: 5173,
       proxy: {
