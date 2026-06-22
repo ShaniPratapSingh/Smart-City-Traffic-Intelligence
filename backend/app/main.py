@@ -37,6 +37,17 @@ app.add_middleware(
 app.include_router(router)
 
 
+@app.get("/")
+def read_root():
+    return {
+        "message": f"Welcome to the {settings.app_name} API",
+        "status": "healthy",
+        "docs_url": "/docs",
+        "redoc_url": "/redoc",
+        "health_url": "/health"
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "healthy", "app": settings.app_name}

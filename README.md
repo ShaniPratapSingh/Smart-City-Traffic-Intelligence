@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Smart City Traffic Intelligence Banner](docs/screenshots/dashboard.jpg)
+![Smart City Traffic Intelligence Banner](screenshots/dashboard.jpg)
 
 **AI-Powered Traffic Congestion Intelligence Platform**
 
@@ -241,7 +241,7 @@ flowchart TD
 
 | Login | Data Ingestion |
 |---|---|
-| ![Login](docs/screenshots/login.jpg) | ![Data Ingestion](docs/screenshots/data-ingestion.jpg) |
+| ![Login](screenshots/login.jpg) | ![Data Ingestion](screenshots/data-ingestion.jpg) |
 
 </div>
 
@@ -251,7 +251,7 @@ flowchart TD
 
 | Dashboard | Command Center | Map Intelligence |
 |---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.jpg) | ![Command Center](docs/screenshots/command-center.jpg) | ![Map Intelligence](docs/screenshots/map-intelligence.jpg) |
+| ![Dashboard](screenshots/dashboard.jpg) | ![Command Center](screenshots/command-center.jpg) | ![Map Intelligence](screenshots/map-intelligence.jpg) |
 
 </div>
 
@@ -261,7 +261,7 @@ flowchart TD
 
 | Forecast | Enforcement | AI Copilot |
 |---|---|---|
-| ![Forecast](docs/screenshots/forecast.jpg) | ![Enforcement](docs/screenshots/enforcement.jpg) | ![AI Copilot](docs/screenshots/ai-copilot.jpg) |
+| ![Forecast](screenshots/forecast.jpg) | ![Enforcement](screenshots/enforcement.jpg) | ![AI Copilot](screenshots/ai-copilot.jpg) |
 
 </div>
 
@@ -271,7 +271,7 @@ flowchart TD
 
 | Analytics | Reports | Training Center |
 |---|---|---|
-| ![Analytics](docs/screenshots/analytics.jpg) | ![Reports](docs/screenshots/reports.jpg) | ![Training Center](docs/screenshots/training-center.jpg) |
+| ![Analytics](screenshots/analytics.jpg) | ![Reports](screenshots/reports.jpg) | ![Training Center](screenshots/training-center.jpg) |
 
 </div>
 
@@ -281,7 +281,7 @@ flowchart TD
 
 | Model Metrics | Live Camera | Simulator |
 |---|---|---|
-| ![Model Metrics](docs/screenshots/model-metrics.jpg) | ![Live Camera](docs/screenshots/live-camera.jpg) | ![Simulator](docs/screenshots/simulator.jpg) |
+| ![Model Metrics](screenshots/model-metrics.jpg) | ![Live Camera](screenshots/live-camera.jpg) | ![Simulator](screenshots/simulator.jpg) |
 
 </div>
 
